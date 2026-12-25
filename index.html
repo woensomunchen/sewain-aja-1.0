@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sewain Aja - Sistem Manajemen Rental Multi Sektor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand" onclick="pindahTab('landing')">
+        <div class="brand-logo">Sa</div>
+        <div>
+          <span class="brand-name">Sewain<span>Aja</span></span>
+          <span class="brand-sub">Multi-Sector SaaS</span>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab aktif-landing" data-tab="landing" onclick="pindahTab('landing')"><i class="fa-solid fa-compass"></i> Beranda</button>
+        <button class="tab" data-tab="kendaraan" onclick="pindahTab('kendaraan')"><i class="fa-solid fa-car"></i> Kendaraan</button>
+        <button class="tab" data-tab="barang" onclick="pindahTab('barang')"><i class="fa-solid fa-boxes-packing"></i> Barang</button>
+        <button class="tab" data-tab="bangunan" onclick="pindahTab('bangunan')"><i class="fa-solid fa-building-user"></i> Bangunan</button>
+      </div>
+
+      <div class="nav-aksi">
+        <button class="btn btn-wa" onclick="bukaInvoice()"><i class="fa-brands fa-whatsapp"></i> Demo Invoice WA</button>
+        <button class="btn btn-hitam" onclick="pindahTab('kendaraan')">Masuk Dashboard <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="nav-mobile">
+      <button onclick="pindahTab('landing')"><i class="fa-solid fa-compass"></i>Beranda</button>
+      <button onclick="pindahTab('kendaraan')" style="color:#dc2626"><i class="fa-solid fa-car"></i>Kendaraan</button>
+      <button onclick="pindahTab('barang')" style="color:#ea580c"><i class="fa-solid fa-boxes-packing"></i>Barang</button>
+      <button onclick="pindahTab('bangunan')" style="color:#0284c7"><i class="fa-solid fa-building"></i>Bangunan</button>
+    </div>
+  </nav>
+
+  <!-- Beranda -->
+  <section id="view-landing" class="tab-view">
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge"><span class="titik"></span> Tugas Kewirausahaan - Analisis BMC Aplikasi Manajemen Multi Sektor</div>
+          <h1>Kelola Semua Bisnis Rental Dalam <em>Satu Sistem</em></h1>
+          <p class="lead">
+            <strong>Sewain Aja</strong> adalah SaaS manajemen rental untuk kendaraan, barang/gear, hingga bangunan dan properti.
+            Invoice otomatis, verifikasi identitas, pemantauan lokasi, dan pengingat tagihan dalam satu tempat.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-besar btn-utama" onclick="pindahTab('kendaraan')"><i class="fa-solid fa-rocket"></i> Buka Portal Manajemen</button>
+            <a href="#bmc" class="btn btn-besar btn-putih"><i class="fa-solid fa-chart-pie"></i> Lihat Analisis BMC</a>
+          </div>
+          <div class="tim">
+            <span class="label"><i class="fa-solid fa-users"></i> Tim penyusun:</span>
+            <span class="nama">Muhammad Rofif Zuhdi</span>
+            <span class="nama">Visco Argatha Tawa Tawa</span>
+            <span class="nama">Muhammad Firdaus Subhan</span>
+          </div>
+        </div>
+
+        <div class="preview">
+          <div class="preview-head">
+            <div class="baris"><span>Sewain Aja</span><span>SaaS 2026</span></div>
+            <h3>All-In-One System</h3>
+            <p>Menutup kebocoran kas pada bisnis persewaan</p>
+          </div>
+          <div class="menu-sektor kendaraan" onclick="pindahTab('kendaraan')">
+            <div class="kiri"><div class="ikon"><i class="fa-solid fa-car"></i></div>
+              <div><h4>Sektor Kendaraan</h4><small>Mobil, motor, odometer, lokasi terkini</small></div></div>
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+          <div class="menu-sektor barang" onclick="pindahTab('barang')">
+            <div class="kiri"><div class="ikon"><i class="fa-solid fa-boxes-packing"></i></div>
+              <div><h4>Sektor Barang &amp; Gear</h4><small>Kamera, HP, hiking, stok SKU, denda</small></div></div>
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+          <div class="menu-sektor bangunan" onclick="pindahTab('bangunan')">
+            <div class="kiri"><div class="ikon"><i class="fa-solid fa-building"></i></div>
+              <div><h4>Sektor Bangunan &amp; Properti</h4><small>Kos, venue, tagihan air/listrik, passcode</small></div></div>
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section section-putih">
+      <div class="container">
+        <div class="section-judul">
+          <div class="eyebrow">Latar belakang &amp; solusi</div>
+          <h3>Mengapa pebisnis rental butuh Sewain Aja?</h3>
+          <p>Mayoritas bisnis rental di Indonesia masih dikelola manual, sehingga penagihan terlambat, aset rawan hilang, dan jadwal sering bentrok.</p>
+        </div>
+        <div class="grid-3">
+          <div class="masalah a">
+            <div class="ikon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h4>Pencatatan manual rawan bocor</h4>
+            <p>Piutang yang dicatat terpisah membuat pengelola sering lupa menagih denda keterlambatan atau tunggakan sewa bulanan.</p>
+          </div>
+          <div class="masalah b">
+            <div class="ikon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h4>Risiko aset bernilai tinggi</h4>
+            <p>Tanpa verifikasi e-KTP/SIM dan pemantauan lokasi, risiko penggelapan kendaraan dan kehilangan gear sangat tinggi.</p>
+          </div>
+          <div class="masalah c">
+            <div class="ikon"><i class="fa-solid fa-calendar-xmark"></i></div>
+            <h4>Double booking &amp; tagihan kos</h4>
+            <p>Jadwal venue yang tumpang tindih dan hitungan air-listrik bulanan yang tidak konsisten menyulitkan pengelola properti.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+        <div class="section-judul">
+          <div class="eyebrow">3 model vertikal utama</div>
+          <h3>Pilih mode persewaan Anda</h3>
+          <p>Klik salah satu untuk masuk ke ruang kerja yang disesuaikan dengan sektornya.</p>
+        </div>
+        <div class="grid-3">
+          <div class="kartu-sektor gelap">
+            <div>
+              <div class="atas"><span class="pil">High asset value</span><i class="fa-solid fa-car-side" style="font-size:28px;color:#ef4444"></i></div>
+              <h3>Manajemen Kendaraan</h3>
+              <p class="desk">Untuk rental mobil, motor, sepeda, bus, dan armada khusus. Dilengkapi lokasi terkini, pengingat servis berdasarkan odometer, dan verifikasi e-KTP &amp; SIM.</p>
+              <ul class="fitur">
+                <li><i class="fa-solid fa-circle-check"></i> Lokasi terkini kendaraan</li>
+                <li><i class="fa-solid fa-circle-check"></i> Verifikasi e-KTP &amp; SIM penyewa</li>
+                <li><i class="fa-solid fa-circle-check"></i> Pengingat servis berkala</li>
+                <li><i class="fa-solid fa-circle-check"></i> Status armada (Ready, In Use, Maintenance)</li>
+              </ul>
+            </div>
+            <button class="btn btn-blok" onclick="pindahTab('kendaraan')">Buka Dashboard Kendaraan <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+
+          <div class="kartu-sektor oranye">
+            <div>
+              <div class="atas"><span class="pil">Barang &amp; gear</span><i class="fa-solid fa-boxes-packing" style="font-size:28px;color:#f97316"></i></div>
+              <h3>Manajemen Barang</h3>
+              <p class="desk">Untuk rental HP, peralatan hiking, sepatu, kostum, kamera, dan elektronik. Denda keterlambatan per jam/hari dan pengelolaan deposit.</p>
+              <ul class="fitur">
+                <li><i class="fa-solid fa-circle-check"></i> Stok dan variasi SKU</li>
+                <li><i class="fa-solid fa-circle-check"></i> Kalkulator denda per jam</li>
+                <li><i class="fa-solid fa-circle-check"></i> Laporan kerusakan &amp; deposit</li>
+                <li><i class="fa-solid fa-circle-check"></i> Pengingat pengembalian via WhatsApp</li>
+              </ul>
+            </div>
+            <button class="btn btn-blok" onclick="pindahTab('barang')">Buka Dashboard Barang <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+
+          <div class="kartu-sektor biru">
+            <div>
+              <div class="atas"><span class="pil">Recurring property</span><i class="fa-solid fa-building-circle-check" style="font-size:28px;color:#0284c7"></i></div>
+              <h3>Manajemen Bangunan</h3>
+              <p class="desk">Untuk kos, penginapan, venue acara, dan lapangan olahraga. Dilengkapi kalender booking, tagihan air &amp; listrik, serta passcode digital.</p>
+              <ul class="fitur">
+                <li><i class="fa-solid fa-circle-check"></i> Kalender booking per slot waktu</li>
+                <li><i class="fa-solid fa-circle-check"></i> Tagihan rutin air &amp; listrik</li>
+                <li><i class="fa-solid fa-circle-check"></i> Passcode digital akses ruangan</li>
+                <li><i class="fa-solid fa-circle-check"></i> Status kebersihan &amp; pemeliharaan</li>
+              </ul>
+            </div>
+            <button class="btn btn-blok" onclick="pindahTab('bangunan')">Buka Dashboard Bangunan <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="bmc" class="section bmc">
+      <div class="container">
+        <div class="section-judul">
+          <span class="eyebrow">Tugas Kewirausahaan</span>
+          <h3>Analisis Business Model Canvas (BMC)</h3>
+          <p>Ringkasan strategi bisnis Sewain Aja sebagai SaaS multi vertikal</p>
+        </div>
+        <div class="bmc-grid">
+          <div class="bmc-kotak" style="border-color:#7c3aed">
+            <h4 style="color:#6d28d9"><i class="fa-solid fa-handshake"></i> Key Partners</h4>
+            <ul><li>Payment gateway / QRIS</li><li>WhatsApp Business API</li><li>Cloud server (AWS/GCP)</li><li>Mitra UMKM rental (pilot)</li></ul>
+          </div>
+          <div class="bmc-kotak" style="border-color:#059669">
+            <h4 style="color:#047857"><i class="fa-solid fa-list-check"></i> Key Activities</h4>
+            <ul><li>Pengembangan PWA offline-first</li><li>Pengelolaan sync engine</li><li>QA dan pengujian sistem</li><li>Integrasi API WhatsApp</li></ul>
+          </div>
+          <div class="bmc-kotak" style="border-color:#d97706">
+            <h4 style="color:#b45309"><i class="fa-solid fa-gem"></i> Value Proposition</h4>
+            <ul><li>Banyak kategori dalam 1 platform</li><li>Pemantauan status real-time</li><li>Mencegah kerugian/penggelapan</li><li>Invoice WA &amp; QRIS otomatis</li></ul>
+          </div>
+          <div class="bmc-kotak" style="border-color:#2563eb">
+            <h4 style="color:#1d4ed8"><i class="fa-solid fa-headset"></i> Customer Relations</h4>
+            <ul><li>Onboarding mandiri</li><li>Dukungan via WA &amp; email</li><li>Komunitas jejaring rental</li></ul>
+          </div>
+          <div class="bmc-kotak" style="border-color:#dc2626">
+            <h4 style="color:#b91c1c"><i class="fa-solid fa-users"></i> Customer Segments</h4>
+            <ul><li>Rental kendaraan (risiko tinggi)</li><li>Rental barang (SKU banyak)</li><li>Pengelola kos/properti/venue</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Kendaraan -->
+  <section id="view-kendaraan" class="tab-view dash hidden">
+    <div class="dash-head">
+      <div class="container">
+        <div>
+          <div class="kicker"><i class="fa-solid fa-circle" style="font-size:8px"></i> Mode operasional kendaraan</div>
+          <h1>Manajemen Persewaan Kendaraan</h1>
+          <p>Pengawasan armada mobil, motor, dan sepeda beserta lokasi terkininya.</p>
+        </div>
+        <div class="aksi">
+          <button class="btn btn-tambah" onclick="bukaTambah()"><i class="fa-solid fa-plus"></i> Tambah Armada</button>
+          <button class="btn btn-rumah" onclick="pindahTab('landing')"><i class="fa-solid fa-house"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stat-grid">
+        <div class="stat"><div class="judul">Total armada</div><div class="nilai">18 Unit</div><small style="color:#4ade80">100% aktif</small></div>
+        <div class="stat"><div class="judul">Sedang disewa</div><div class="nilai" style="color:#ef4444">11 Unit</div><small style="color:#f87171">Okupansi 61%</small></div>
+        <div class="stat"><div class="judul">Ready di garasi</div><div class="nilai" style="color:#34d399">5 Unit</div><small style="color:#34d399">Siap jalan</small></div>
+        <div class="stat"><div class="judul">Butuh servis</div><div class="nilai" style="color:#fbbf24">2 Unit</div><small style="color:#fbbf24"><i class="fa-solid fa-wrench"></i> Servis berkala</small></div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-grup">
+          <button class="filter aktif" onclick="setFilter('all', this)">Semua</button>
+          <button class="filter" onclick="setFilter('Ready', this)">Ready</button>
+          <button class="filter" onclick="setFilter('In Use', this)">In Use</button>
+          <button class="filter" onclick="setFilter('Maintenance', this)">Maintenance</button>
+        </div>
+        <input type="text" id="cari-kendaraan" class="cari" oninput="terapkanKendaraan()" placeholder="Cari nopol / model...">
+      </div>
+
+      <div class="tabel-box">
+        <div class="tabel-head"><h3><i class="fa-solid fa-car-side" style="color:#ef4444"></i> Daftar armada</h3></div>
+        <div class="scroll-x">
+          <table>
+            <thead><tr><th>Armada &amp; Nopol</th><th>Kategori</th><th>Status</th><th>Penyewa / KTP</th><th>Odometer</th><th>Lokasi</th><th class="text-kanan">Aksi</th></tr></thead>
+            <tbody id="kendaraan-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Barang -->
+  <section id="view-barang" class="tab-view dash hidden">
+    <div class="dash-head">
+      <div class="container">
+        <div>
+          <div class="kicker"><i class="fa-solid fa-boxes-packing"></i> Volume tinggi &amp; banyak SKU</div>
+          <h1>Manajemen Persewaan Barang &amp; Gear</h1>
+          <p>HP, gear hiking, kostum, kamera, denda keterlambatan, dan laporan kerusakan.</p>
+        </div>
+        <div class="aksi">
+          <button class="btn btn-tambah" onclick="bukaTambah()"><i class="fa-solid fa-plus"></i> Tambah Item</button>
+          <button class="btn btn-rumah" onclick="pindahTab('landing')"><i class="fa-solid fa-house"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stat-grid">
+        <div class="stat"><div class="judul">Total SKU</div><div class="nilai">24 SKU</div><small style="color:#ea580c">142 unit stok</small></div>
+        <div class="stat"><div class="judul">Sedang disewa</div><div class="nilai" style="color:#ea580c">88 Unit</div><small style="color:#16a34a">Aktif</small></div>
+        <div class="stat"><div class="judul">Terlambat kembali</div><div class="nilai" style="color:#dc2626">3 Transaksi</div><small style="color:#dc2626">Kena denda per jam</small></div>
+        <div class="stat"><div class="judul">Rusak / klaim deposit</div><div class="nilai" style="color:#d97706">2 Unit</div><small style="color:#d97706">Dalam inspeksi</small></div>
+      </div>
+
+      <div class="tabel-box">
+        <div class="tabel-head">
+          <h3><i class="fa-solid fa-list" style="color:#f97316"></i> Inventaris stok &amp; jadwal sewa</h3>
+          <input type="text" id="cari-barang" class="cari" oninput="cariBarang()" placeholder="Cari nama barang / SKU...">
+        </div>
+        <div class="scroll-x">
+          <table>
+            <thead><tr><th>SKU &amp; Barang</th><th>Kategori</th><th>Tersedia / Total</th><th>Tarif / Denda</th><th>Kondisi</th><th>Penyewa terakhir</th><th class="text-kanan">Aksi</th></tr></thead>
+            <tbody id="barang-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Bangunan -->
+  <section id="view-bangunan" class="tab-view dash hidden">
+    <div class="dash-head">
+      <div class="container">
+        <div>
+          <div class="kicker"><i class="fa-solid fa-building"></i> Properti &amp; venue</div>
+          <h1>Manajemen Bangunan, Kos &amp; Venue</h1>
+          <p>Booking per slot, tagihan air &amp; listrik bulanan, dan passcode digital.</p>
+        </div>
+        <div class="aksi">
+          <button class="btn btn-tambah" onclick="bukaTambah()"><i class="fa-solid fa-plus"></i> Tambah Properti</button>
+          <button class="btn btn-rumah" onclick="pindahTab('landing')"><i class="fa-solid fa-house"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stat-grid">
+        <div class="stat"><div class="judul">Total kamar / ruang</div><div class="nilai">16 Unit</div><small style="color:#0284c7">Kos, lapangan, hall</small></div>
+        <div class="stat"><div class="judul">Terisi</div><div class="nilai" style="color:#0284c7">12 Unit</div><small style="color:#16a34a">Okupansi 75%</small></div>
+        <div class="stat"><div class="judul">Tagihan air &amp; listrik pending</div><div class="nilai" style="color:#d97706">4 Unit</div><small style="color:#d97706"><i class="fa-solid fa-bolt"></i> Perlu reminder WA</small></div>
+        <div class="stat"><div class="judul">Kebersihan ruang</div><div class="nilai" style="color:#059669">14 Bersih</div><small style="color:#9ca3af">2 butuh housekeeping</small></div>
+      </div>
+
+      <div class="tabel-box">
+        <div class="tabel-head">
+          <h3><i class="fa-solid fa-door-open" style="color:#0284c7"></i> Status kamar kos, lapangan &amp; venue</h3>
+          <input type="text" id="cari-bangunan" class="cari" oninput="cariBangunan()" placeholder="Cari properti / penyewa...">
+        </div>
+        <div class="scroll-x">
+          <table>
+            <thead><tr><th>Unit / Properti</th><th>Tipe</th><th>Penyewa &amp; kontak</th><th>Utilitas</th><th>Passcode</th><th>Kebersihan</th><th class="text-kanan">Aksi</th></tr></thead>
+            <tbody id="bangunan-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal: lokasi -->
+  <div id="modal-lokasi" class="modal hidden">
+    <div class="modal-isi lg modal-gelap">
+      <div class="modal-head">
+        <span id="lokasi-judul">Lokasi terkini</span>
+        <button onclick="tutupModal('modal-lokasi')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="peta">
+          <div class="radar"><div class="sapuan"></div></div>
+          <div class="penanda"><i class="fa-solid fa-location-crosshairs"></i> <span id="lokasi-nopol"></span></div>
+          <div class="info kiri"><span style="color:#9ca3af">Koordinat:</span> <span class="mono" id="lokasi-koordinat" style="color:#f87171"></span></div>
+          <div class="info kanan">Mesin menyala (42 km/jam)</div>
+        </div>
+        <div class="info-grid">
+          <div><span class="lbl">Alamat terdeteksi</span><strong id="lokasi-alamat"></strong></div>
+          <div><span class="lbl">Pembaruan terakhir</span><strong style="color:#34d399">Baru saja</strong></div>
+        </div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-abu" onclick="tutupModal('modal-lokasi')">Tutup</button></div>
+    </div>
+  </div>
+
+  <!-- Modal: verifikasi KTP -->
+  <div id="modal-ktp" class="modal hidden">
+    <div class="modal-isi md">
+      <div class="modal-head">
+        <span><i class="fa-solid fa-id-card" style="color:#fbbf24"></i> Verifikasi identitas e-KTP &amp; SIM</span>
+        <button onclick="tutupModal('modal-ktp')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="kotak-info">Status: <strong>Terverifikasi</strong> - contoh tampilan hasil pencocokan data (demo).</div>
+        <div class="ktp">
+          <div class="judul">KARTU TANDA PENDUDUK (CONTOH)</div>
+          <div class="isi">
+            <div>
+              <div>NIK: <strong class="mono" style="color:#fde047">3374010000000000</strong></div>
+              <div style="margin-top:6px">Nama: <strong id="ktp-nama" style="font-size:12px"></strong></div>
+              <div style="margin-top:6px">Alamat: Semarang, Jawa Tengah</div>
+            </div>
+            <div class="foto">FOTO</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#4b5563">
+          <div><strong>SIM A/C:</strong> <span class="ok">Valid s/d 2028</span></div>
+          <div style="margin-top:4px"><strong>WhatsApp:</strong> <span class="mono" id="ktp-telp"></span></div>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:flex-end"><button class="btn btn-hitam" onclick="tutupModal('modal-ktp')">Tutup</button></div>
+    </div>
+  </div>
+
+  <!-- Modal: invoice WA -->
+  <div id="modal-invoice" class="modal hidden">
+    <div class="modal-isi sm">
+      <div class="modal-head hijau">
+        <span><i class="fa-brands fa-whatsapp"></i> Invoice &amp; reminder otomatis</span>
+        <button onclick="tutupModal('modal-invoice')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="wa-bubble">
+          <div class="bar"><span>Sewain Aja Bot</span><span>12:00</span></div>
+          <p>Halo Kak <strong id="wa-nama">Penyewa</strong>, berikut invoice tagihan persewaan dari <strong>Sewain Aja</strong>:</p>
+          <div class="wa-rincian">
+            <div><span>Item/Unit:</span><strong id="wa-item">Toyota Avanza</strong></div>
+            <div><span>Total tagihan:</span><strong id="wa-harga" style="color:#15803d">Rp 350.000</strong></div>
+            <div><span>Status:</span><span class="status-tunggu">MENUNGGU PEMBAYARAN</span></div>
+          </div>
+          <p class="kecil" style="color:#6b7280">Bayar via QRIS atau transfer bank. Invoice otomatis lunas saat pembayaran terdeteksi.</p>
+        </div>
+        <div class="qris">
+          <div class="label">Scan QRIS</div>
+          <div class="kotak"><i class="fa-solid fa-qrcode"></i></div>
+          <div class="nmid">Contoh tampilan - bukan kode pembayaran asli</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-wa" onclick="kirimWA()"><i class="fa-solid fa-paper-plane"></i> Simulasi kirim</button>
+        <button class="btn btn-abu" onclick="tutupModal('modal-invoice')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: tambah aset -->
+  <div id="modal-tambah" class="modal hidden">
+    <div class="modal-isi md">
+      <div class="modal-head">
+        <span id="tambah-judul">Tambah Aset Baru</span>
+        <button onclick="tutupModal('modal-tambah')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form class="modal-body" onsubmit="simpanAset(event)">
+        <div class="field">
+          <label for="in-nama">Nama aset / unit / SKU</label>
+          <input type="text" id="in-nama" required placeholder="Honda Vario 160 / iPhone 15 Pro / Kamar 102">
+        </div>
+        <div class="dua-kolom">
+          <div class="field">
+            <label for="in-kategori">Kategori</label>
+            <input type="text" id="in-kategori" required placeholder="Motor / HP / Kos">
+          </div>
+          <div class="field">
+            <label for="in-tarif">Tarif (Rp)</label>
+            <input type="number" id="in-tarif" required min="0" placeholder="150000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="in-penyewa">Penyewa pertama (opsional)</label>
+          <input type="text" id="in-penyewa" placeholder="Kosongkan jika masih Ready">
+        </div>
+        <div class="form-aksi">
+          <button type="button" class="btn btn-abu" onclick="tutupModal('modal-tambah')">Batal</button>
+          <button type="submit" class="btn btn-simpan">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
